@@ -1,35 +1,28 @@
-from .shape_abstract import ShapeAbstract
+from .shape_ellipse import ShapeEllipse
+from .shape_line import ShapeLine
 
 
-class ShapeLineWithCircles(ShapeAbstract):
+class ShapeLineWithCircles(ShapeLine, ShapeEllipse):
     _DEFAULT_COLOR = "black"
     _CIRCLE_RADIUS = 4
+    _ELLIPSE_FILL = "white"
 
     def show(self) -> None:
-        line_id = self._canvas.create_line(
-            self._x1,
-            self._y1,
-            self._x2,
-            self._y2,
-            fill=self._DEFAULT_COLOR,
-        )
-        start_circle_id = self._canvas.create_oval(
-            self._x1 - self._CIRCLE_RADIUS,
-            self._y1 - self._CIRCLE_RADIUS,
-            self._x1 + self._CIRCLE_RADIUS,
-            self._y1 + self._CIRCLE_RADIUS,
-            outline=self._DEFAULT_COLOR,
-            fill="white",
-        )
-        end_circle_id = self._canvas.create_oval(
-            self._x2 - self._CIRCLE_RADIUS,
-            self._y2 - self._CIRCLE_RADIUS,
-            self._x2 + self._CIRCLE_RADIUS,
-            self._y2 + self._CIRCLE_RADIUS,
-            outline=self._DEFAULT_COLOR,
-            fill="white",
-        )
+        x1, y1, x2, y2 = self._x1, self._y1, self._x2, self._y2
 
-        self._internal_canvas_ids = [line_id, start_circle_id, end_circle_id]
+        ShapeLine.show(self)
+        line_id = self._internal_canvas_id
+
+        circle_ids = []
+        for cx, cy in ((x1, y1), (x2, y2)):
+            self._x1 = cx - self._CIRCLE_RADIUS
+            self._y1 = cy - self._CIRCLE_RADIUS
+            self._x2 = cx + self._CIRCLE_RADIUS
+            self._y2 = cy + self._CIRCLE_RADIUS
+            ShapeEllipse.show(self)
+            circle_ids.append(self._internal_canvas_id)
+
+        self._x1, self._y1, self._x2, self._y2 = x1, y1, x2, y2
+        self._internal_canvas_ids = [line_id, *circle_ids]
         self._internal_canvas_id = line_id
         self._is_rendered = True

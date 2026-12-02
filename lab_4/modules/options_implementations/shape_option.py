@@ -68,7 +68,7 @@ class ShapeOption(BaseOption):
             self._tooltip_window = None
 
     def render(self, parent: tk.Misc | None = None) -> None:
-        self._render_buttons(list(self._buttons.values()), parent, (8, 0))
+        self._render_buttons(list(self._buttons.values()), parent, (4, 0), 0)
 
     def _toggle_shape(self, key: ShapesKeys) -> None:
         # clicking the already chosen shape deselects it

@@ -27,9 +27,16 @@ class ShapeOption:
 
         self._images: Dict[ShapesKeys, tk.PhotoImage] = {}
         self._buttons: Dict[ShapesKeys, tk.Button] = {}
+        self._tooltip_window: tk.Toplevel | None = None
 
         for key, label, icon_name in self._SHAPES:
-            self._buttons[key] = self._create_button(key, label, icon_name)
+            button = self._create_button(key, label, icon_name)
+            self._buttons[key] = button
+            button.bind(
+                "<Enter>",
+                lambda event, text=f"{label} tool": self._show_tooltip(event, text),
+            )
+            button.bind("<Leave>", self._hide_tooltip)
 
     @property
     def chosen_shape(self) -> ShapesKeys | None:
@@ -64,7 +71,27 @@ class ShapeOption:
     def render(self, parent: tk.Misc | None = None) -> None:
         target = parent if parent is not None else self._root
         for button in self._buttons.values():
-            button.pack(in_=target, side=tk.LEFT, padx=(8, 0), pady=4)
+            button.pack(in_=target, side=tk.LEFT, padx=(4, 0), pady=0)
+
+    def _show_tooltip(self, event: tk.Event, text: str) -> None:
+        self._hide_tooltip()
+        self._tooltip_window = tk.Toplevel(self._root)
+        self._tooltip_window.wm_overrideredirect(True)
+        self._tooltip_window.wm_geometry(f"+{event.x_root + 12}+{event.y_root + 12}")
+        tk.Label(
+            self._tooltip_window,
+            text=text,
+            background="#ffffe0",
+            relief=tk.SOLID,
+            borderwidth=1,
+            padx=4,
+            pady=2,
+        ).pack()
+
+    def _hide_tooltip(self, _event: tk.Event | None = None) -> None:
+        if self._tooltip_window is not None:
+            self._tooltip_window.destroy()
+            self._tooltip_window = None
 
     def _toggle_shape(self, key: ShapesKeys) -> None:
         # clicking the already chosen shape deselects it

@@ -1,12 +1,13 @@
-from .shape_abstract import ShapeAbstract
+from .shape_line import ShapeLine
+from .shape_rect import ShapeRect
 import numpy as np
-import itertools
 
 
-class ShapeCubeFrame(ShapeAbstract):
+class ShapeCubeFrame(ShapeLine, ShapeRect):
     _DEFAULT_COLOR = "black"
 
     def show(self) -> None:
+        x1, y1, x2, y2 = self._x1, self._y1, self._x2, self._y2
         central_point = ((self._x1 + self._x2) // 2, (self._y1 + self._y2) // 2)
 
         border_distance_for_central_point = min(
@@ -36,13 +37,6 @@ class ShapeCubeFrame(ShapeAbstract):
             for i, coord in enumerate(central_spatial_rectangle)
         ]
 
-        self._canvas.create_rectangle(
-            *front_spatial_rectangle,
-        )
-        self._canvas.create_rectangle(
-            *back_spatial_rectangle,
-        )
-
         connectivity_ribs = [
             (
                 front_spatial_rectangle[0],
@@ -70,9 +64,31 @@ class ShapeCubeFrame(ShapeAbstract):
             ),
         ]
 
-        for conn_rib in connectivity_ribs:
-            self._canvas.create_line(
-                *conn_rib
-            )
+        canvas_ids = []
 
+        for spatial_rectangle in (
+            front_spatial_rectangle,
+            back_spatial_rectangle,
+        ):
+            left, top, right, bottom = spatial_rectangle
+            center_x = (left + right) / 2
+            center_y = (top + bottom) / 2
+            rx = abs(right - left) / 2
+            ry = abs(bottom - top) / 2
+
+            self._x1 = int(center_x)
+            self._y1 = int(center_y)
+            self._x2 = int(center_x + rx)
+            self._y2 = int(center_y + ry)
+            ShapeRect.show(self)
+            canvas_ids.append(self._internal_canvas_id)
+
+        for conn_rib in connectivity_ribs:
+            self._x1, self._y1, self._x2, self._y2 = conn_rib
+            ShapeLine.show(self)
+            canvas_ids.append(self._internal_canvas_id)
+
+        self._x1, self._y1, self._x2, self._y2 = x1, y1, x2, y2
+        self._internal_canvas_ids = canvas_ids
+        self._internal_canvas_id = canvas_ids[0] if canvas_ids else None
         self._is_rendered = True

@@ -93,4 +93,8 @@ class BaseDropdownOptions(BaseOption):
     @property
     def chosen_option(self) -> str:
         return self._label
+
+    @property
+    def menu(self) -> tk.Menu:
+        return self._menu
     

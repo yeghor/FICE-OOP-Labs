@@ -35,7 +35,9 @@ classDiagram
 
     ShapeAbstract <|-- ShapePoint
     ShapeAbstract <|-- ShapeLine
-    ShapeAbstract <|-- ShapeLineWithCircles
     ShapeAbstract <|-- ShapeRect
     ShapeAbstract <|-- ShapeEllipse
-    ShapeAbstract <|-- ShapeCubeFrame
+    ShapeLine <|-- ShapeLineWithCircles
+    ShapeEllipse <|-- ShapeLineWithCircles
+    ShapeLine <|-- ShapeCubeFrame
+    ShapeRect <|-- ShapeCubeFrame

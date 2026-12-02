@@ -15,6 +15,6 @@ class ShapeEllipse(ShapeAbstract):
             self._x2,
             self._y2,
             outline="black",
-            fill=self._DEFAULT_COLOR,
+            fill=getattr(self, "_ELLIPSE_FILL", self._DEFAULT_COLOR),
         )
         self._is_rendered = True

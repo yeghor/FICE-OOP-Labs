@@ -36,7 +36,7 @@ class Canvas:
         return self._curr_shape_key
 
     def render(self) -> None:
-        self._canvas.pack()
+        self._canvas.pack(fill=tk.BOTH, expand=True)
 
     def _create_rubber_path(self, x_start: int, y_start: int) -> None:
         self._x_start = x_start

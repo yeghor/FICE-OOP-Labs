@@ -26,6 +26,10 @@ class BaseDropdownOptions(ABC):
     def chosen_option(self) -> str:
         return self._label
 
+    @property
+    def menu(self) -> tk.Menu:
+        return self._menu
+
     @abstractmethod
     def render(self, parent: tk.Misc | None = None) -> None:
         ...
