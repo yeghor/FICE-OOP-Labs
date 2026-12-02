@@ -154,22 +154,39 @@ class FileOption(BaseDropdownOptions):
             parent=self._root,
             title="Save drawing",
             defaultextension=".json",
-            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
+            filetypes=[
+                ("JSON files", "*.json"),
+                ("CSV files", "*.csv"),
+                ("All files", "*.*"),
+            ],
         )
         if not file_path:
             return
 
         try:
+            shapes = self._get_shapes_for_save_cb()
+            if Path(file_path).suffix.lower() == ".csv":
+                self._save_csv(file_path, shapes)
+                return
+
             with open(file_path, "w", encoding="utf-8") as file:
                 json.dump(
-                    {"shapes": self._get_shapes_for_save_cb()},
+                    {"shapes": shapes},
                     file,
                     indent=2,
                 )
                 file.write("\n")
-        except OSError as error:
+        except (OSError, csv.Error) as error:
             messagebox.showerror(
                 "Save failed",
                 f"Could not save the drawing:\n{error}",
                 parent=self._root,
             )
+
+    @staticmethod
+    def _save_csv(file_path: str, shapes: ShapesFileData) -> None:
+        with open(file_path, "w", encoding="utf-8", newline="") as file:
+            writer = csv.writer(file)
+            writer.writerow(("type", "x1", "y1", "x2", "y2"))
+            for shape in shapes:
+                writer.writerow((shape["type"], *shape["coordinates"]))
