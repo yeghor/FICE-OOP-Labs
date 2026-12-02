@@ -1,0 +1,49 @@
+{
+  "shapes": [
+    {
+      "type": "Cube frame",
+      "coordinates": [
+        149,
+        150,
+        303,
+        246
+      ]
+    },
+    {
+      "type": "Cube frame",
+      "coordinates": [
+        353,
+        86,
+        486,
+        146
+      ]
+    },
+    {
+      "type": "Cube frame",
+      "coordinates": [
+        367,
+        200,
+        419,
+        222
+      ]
+    },
+    {
+      "type": "Line with circles",
+      "coordinates": [
+        279,
+        144,
+        381,
+        200
+      ]
+    },
+    {
+      "type": "Line with circles",
+      "coordinates": [
+        381,
+        200,
+        383,
+        148
+      ]
+    }
+  ]
+}

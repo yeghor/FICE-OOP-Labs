@@ -37,13 +37,14 @@ class ShapeCubeFrame(ShapeAbstract):
             for i, coord in enumerate(central_spatial_rectangle)
         ]
 
-        self._canvas.create_rectangle(
+        front_rectangle_id = self._canvas.create_rectangle(
             *front_spatial_rectangle,
         )
-        self._canvas.create_rectangle(
+        back_rectangle_id = self._canvas.create_rectangle(
             *back_spatial_rectangle,
         )
 
+        connectivity_rib_ids = []
         connectivity_ribs = [
             (
                 front_spatial_rectangle[0],
@@ -72,8 +73,12 @@ class ShapeCubeFrame(ShapeAbstract):
         ]
 
         for conn_rib in connectivity_ribs:
-            self._canvas.create_line(
-                *conn_rib
-            )
+            connectivity_rib_ids.append(self._canvas.create_line(*conn_rib))
 
+        self._internal_canvas_ids = [
+            front_rectangle_id,
+            back_rectangle_id,
+            *connectivity_rib_ids,
+        ]
+        self._internal_canvas_id = front_rectangle_id
         self._is_rendered = True

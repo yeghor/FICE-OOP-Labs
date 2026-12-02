@@ -92,6 +92,32 @@ class MyEditor:
             if shape.is_rendered
         ]
 
+    def load_shapes(self, shapes_data: ShapesFileData) -> None:
+        shape_keys: dict[str, ShapesKeys] = {
+            "Rectangle": "RECTANGLE",
+            "Point": "POINT",
+            "Line": "LINE",
+            "Ellipse": "ELLIPSE",
+            "Line with circles": "LINE_WITH_CIRCLES",
+            "Cube frame": "CUBE_FRAME",
+        }
+        loaded_shapes: List[ShapeAbstract] = []
+
+        for shape_data in shapes_data:
+            shape_key = shape_keys.get(shape_data["type"])
+            if shape_key is None:
+                raise ValueError(f"Unsupported shape type: {shape_data['type']}")
+
+            shape = ShapeFactory().instantiate_shape(shape_key, self._canvas)
+            x1, y1, x2, y2 = shape_data["coordinates"]
+            shape.update_position(x1, x2, y1, y2)
+            loaded_shapes.append(shape)
+
+        self._canvas.delete("all")
+        self._shapes_stack = loaded_shapes
+        for shape in self._shapes_stack:
+            shape.show()
+
     def render(self) -> None:
         self._canvas.pack(fill=tk.BOTH, expand=True)
 

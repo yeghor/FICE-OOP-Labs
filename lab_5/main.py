@@ -20,6 +20,7 @@ class App(tk.Tk):
             self._editor._switch_shape_cb,
             self._editor.get_shapes_data,
             self._editor.get_shapes_for_save,
+            self._editor.load_shapes,
         )
         self._editor.render()
 

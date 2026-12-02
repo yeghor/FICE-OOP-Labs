@@ -12,6 +12,7 @@ from .types import (
     ShapesDataCb,
     ShapesFileData,
     ShapesFileDataCb,
+    LoadShapesCb,
     ShapesKeys,
     SwitchShapeCb,
 )

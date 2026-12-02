@@ -21,3 +21,4 @@ class ShapeFileData(TypedDict):
 
 ShapesFileData = list[ShapeFileData]
 ShapesFileDataCb = Callable[[], ShapesFileData]
+LoadShapesCb = Callable[[ShapesFileData], None]
