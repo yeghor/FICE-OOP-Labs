@@ -22,6 +22,9 @@ class App(tk.Tk):
             self._editor.get_shapes_for_save,
             self._editor.load_shapes,
         )
+        self._editor.set_shapes_changed_callback(
+            self._toolbar_options.table_option.refresh
+        )
         self._editor.render()
 
 if __name__ == "__main__":

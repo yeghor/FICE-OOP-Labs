@@ -2,7 +2,7 @@ import tkinter as tk
 
 from .options_implementations import (
     FileOption,
-    TableModalOption,
+    TableOption,
     RefOption,
     ShapeOption,
 )
@@ -39,7 +39,7 @@ class Options:
             get_shapes_for_save_cb,
             load_shapes_cb,
         )
-        self.table_option = TableModalOption(root, get_shapes_data_cb)
+        self.table_option = TableOption(root, get_shapes_data_cb)
         self.ref_option = RefOption(root)
         self.shape_options = ShapeOption(root, switch_shape_cb)
 
@@ -47,7 +47,7 @@ class Options:
         self.file_option.menu.add_separator()
         self.file_option.menu.add_command(
             label="Table",
-            command=self.table_option.open_modal,
+            command=self.table_option.open_window,
         )
         self.menu_bar.add_cascade(label="Help", menu=self.ref_option.menu)
         self.shape_options.render(self.toolbar)

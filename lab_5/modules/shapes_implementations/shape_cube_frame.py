@@ -1,6 +1,4 @@
 from .shape_abstract import ShapeAbstract
-import numpy as np
-import itertools
 
 
 class ShapeCubeFrame(ShapeAbstract):
@@ -17,14 +15,12 @@ class ShapeCubeFrame(ShapeAbstract):
 
         spatial_rib_halflength = border_distance_for_central_point * 0.9
 
-        central_spatial_rectangle = np.array(
-            [
-                central_point[0] - spatial_rib_halflength,
-                central_point[1] + spatial_rib_halflength,
-                central_point[0] + spatial_rib_halflength,
-                central_point[1] - spatial_rib_halflength,
-            ]
-        )
+        central_spatial_rectangle = [
+            central_point[0] - spatial_rib_halflength,
+            central_point[1] + spatial_rib_halflength,
+            central_point[0] + spatial_rib_halflength,
+            central_point[1] - spatial_rib_halflength,
+        ]
 
         octant_rib_length = spatial_rib_halflength // 4
 

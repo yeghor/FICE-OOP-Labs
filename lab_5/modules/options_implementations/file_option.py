@@ -1,4 +1,6 @@
+import csv
 import json
+from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox
 
@@ -42,12 +44,22 @@ class FileOption(BaseDropdownOptions):
         file_path = filedialog.askopenfilename(
             parent=self._root,
             title="Load drawing",
-            filetypes=[("JSON files", "*.json"), ("All files", "*.*")],
+            filetypes=[
+                ("Drawing files", "*.json *.csv"),
+                ("JSON files", "*.json"),
+                ("CSV files", "*.csv"),
+                ("All files", "*.*"),
+            ],
         )
         if not file_path:
             return
 
         try:
+            if Path(file_path).suffix.lower() == ".csv":
+                shapes = self._load_csv(file_path)
+                self._load_shapes_cb(shapes)
+                return
+
             with open(file_path, "r", encoding="utf-8") as file:
                 drawing = json.load(file)
 
@@ -90,12 +102,52 @@ class FileOption(BaseDropdownOptions):
                 )
 
             self._load_shapes_cb(shapes)
-        except (OSError, json.JSONDecodeError, ValueError) as error:
+        except (OSError, csv.Error, json.JSONDecodeError, ValueError) as error:
             messagebox.showerror(
                 "Load failed",
                 f"Could not load the drawing:\n{error}",
                 parent=self._root,
             )
+
+    @staticmethod
+    def _load_csv(file_path: str) -> ShapesFileData:
+        required_columns = ("type", "x1", "y1", "x2", "y2")
+        with open(file_path, "r", encoding="utf-8-sig", newline="") as file:
+            reader = csv.DictReader(file)
+            if reader.fieldnames is None or not set(required_columns).issubset(
+                reader.fieldnames
+            ):
+                raise ValueError(
+                    "CSV must have the columns: type, x1, y1, x2, y2."
+                )
+
+            shapes: ShapesFileData = []
+            for index, row in enumerate(reader, start=1):
+                shape_type = row.get("type")
+                if not shape_type:
+                    raise ValueError(f"CSV row {index} must have a shape type.")
+                shape_type = shape_type.strip()
+                if not shape_type:
+                    raise ValueError(f"CSV row {index} must have a shape type.")
+
+                try:
+                    x1 = int(row.get("x1") or "")
+                    y1 = int(row.get("y1") or "")
+                    x2 = int(row.get("x2") or "")
+                    y2 = int(row.get("y2") or "")
+                except ValueError as error:
+                    raise ValueError(
+                        f"CSV row {index} must have four integer coordinates."
+                    ) from error
+
+                shapes.append(
+                    {
+                        "type": shape_type,
+                        "coordinates": (x1, y1, x2, y2),
+                    }
+                )
+
+            return shapes
 
     def save_file(self) -> None:
         file_path = filedialog.asksaveasfilename(
