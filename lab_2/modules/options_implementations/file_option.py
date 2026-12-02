@@ -11,7 +11,7 @@ class FileOption(BaseDropdownOptions):
 
     def render(self, parent: tk.Misc | None = None) -> None:
         target = parent if parent is not None else self.root
-        self.button.pack(in_=target, side=tk.LEFT, padx=(0, 8), pady=4)
+        self.button.pack(in_=target, side=tk.LEFT, padx=(0, 0), pady=4)
 
     def open_file(self, *args, **kwargs):
         return None

@@ -20,7 +20,7 @@ class RefOption(BaseDropdownOptions):
         )
 
     def render(self, parent: tk.Misc | None = None) -> None:
-        self._render_buttons([self.button], parent, (0, 8))
+        self._render_buttons([self.button], parent, (0, 0))
 
     def refresh(self, *args, **kwargs):
         return None
