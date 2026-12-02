@@ -14,13 +14,13 @@ class RefOption(BaseDropdownOptions):
         )
         self._label = "Reference"
         self.button = self._create_button(
-            "ref_option.png",
+            None,
             lambda: self._menu.post(root.winfo_rootx() + 10, root.winfo_rooty() + 30),
             self._label,
         )
 
     def render(self, parent: tk.Misc | None = None) -> None:
-        self._render_buttons([self.button], parent, (0, 0))
+        self._render_buttons([self.button], parent, (0, 0), 0)
 
     def refresh(self, *args, **kwargs):
         return None

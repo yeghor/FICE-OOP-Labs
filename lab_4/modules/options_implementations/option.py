@@ -48,11 +48,15 @@ class BaseOption(ABC):
         )
 
     def _render_buttons(
-        self, buttons: List[tk.Button], parent: tk.Misc | None, padx: tuple[int, int]
+        self,
+        buttons: List[tk.Button],
+        parent: tk.Misc | None,
+        padx: tuple[int, int],
+        pady: int = 4,
     ) -> None:
         target = parent if parent is not None else self._root
         for button in buttons:
-            button.pack(in_=target, side=tk.LEFT, padx=padx, pady=4)
+            button.pack(in_=target, side=tk.LEFT, padx=padx, pady=pady)
 
     @abstractmethod
     def render(self, parent: tk.Misc | None = None) -> None:

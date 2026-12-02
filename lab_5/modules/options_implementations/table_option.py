@@ -59,7 +59,7 @@ class TableModalOption(BaseOption):
         super().__init__(root)
         self._get_shapes_data_cb = get_shapes_data_cb
         self._modal: DraftModalWindow | None = None
-        self.button = self._create_button("table_option.png", self.open_modal, "Modal")
+        self.button = self._create_button(None, self.open_modal, "Table")
 
     def open_modal(self) -> None:
         if self._modal is not None and self._modal.winfo_exists():
@@ -75,4 +75,4 @@ class TableModalOption(BaseOption):
         self._modal = None
 
     def render(self, parent: tk.Misc | None = None) -> None:
-        self._render_buttons([self.button], parent, (0, 0))
+        self._render_buttons([self.button], parent, (0, 0), 0)

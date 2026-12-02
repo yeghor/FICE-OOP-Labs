@@ -64,7 +64,7 @@ class ShapeOption:
     def render(self, parent: tk.Misc | None = None) -> None:
         target = parent if parent is not None else self._root
         for button in self._buttons.values():
-            button.pack(in_=target, side=tk.LEFT, padx=(0, 4), pady=4)
+            button.pack(in_=target, side=tk.LEFT, padx=(8, 0), pady=4)
 
     def _toggle_shape(self, key: ShapesKeys) -> None:
         # clicking the already chosen shape deselects it
