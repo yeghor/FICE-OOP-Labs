@@ -9,12 +9,11 @@ class ShapeRect(ShapeAbstract):
         super().__init__(canvas)
 
     def render(self) -> None:
-        cx, cy = self._x1, self._y1
-        rx = abs(self._x2 - cx)
-        ry = abs(self._y2 - cy)
-
         self._internal_canvas_id = self._canvas.create_rectangle(
-            cx - rx, cy - ry,
-            cx + rx, cy + ry,
+            min(self._x1, self._x2),
+            min(self._y1, self._y2),
+            max(self._x1, self._x2),
+            max(self._y1, self._y2),
             outline=self._DEFAULT_COLOR,
         )
+        self._is_rendered = True
