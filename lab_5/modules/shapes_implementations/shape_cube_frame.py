@@ -5,7 +5,7 @@ class ShapeCubeFrame(ShapeAbstract):
     _DEFAULT_COLOR = "black"
     _NAME = "Cube frame"
 
-    def show(self) -> None:
+    def show(self, is_rubber_band: bool = False) -> None:
         central_point = ((self._x1 + self._x2) // 2, (self._y1 + self._y2) // 2)
 
         border_distance_for_central_point = min(
@@ -35,9 +35,11 @@ class ShapeCubeFrame(ShapeAbstract):
 
         front_rectangle_id = self._canvas.create_rectangle(
             *front_spatial_rectangle,
+            dash=(1, 2) if is_rubber_band else "",
         )
         back_rectangle_id = self._canvas.create_rectangle(
             *back_spatial_rectangle,
+            dash=(1, 2) if is_rubber_band else "",
         )
 
         connectivity_rib_ids = []
@@ -69,7 +71,12 @@ class ShapeCubeFrame(ShapeAbstract):
         ]
 
         for conn_rib in connectivity_ribs:
-            connectivity_rib_ids.append(self._canvas.create_line(*conn_rib))
+            connectivity_rib_ids.append(
+                self._canvas.create_line(
+                    *conn_rib,
+                    dash=(1, 2) if is_rubber_band else "",
+                )
+            )
 
         self._internal_canvas_ids = [
             front_rectangle_id,

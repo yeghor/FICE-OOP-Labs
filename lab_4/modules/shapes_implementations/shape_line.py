@@ -8,12 +8,13 @@ class ShapeLine(ShapeAbstract):
     def __init__(self, canvas):
         super().__init__(canvas)
 
-    def show(self) -> None:
+    def show(self, is_rubber_band: bool = False) -> None:
         self._internal_canvas_id = self._canvas.create_line(
             self._x1,
             self._y1,
             self._x2,
             self._y2,
             fill=self._DEFAULT_COLOR,
+            dash=(1, 2) if is_rubber_band else "",
         )
         self._is_rendered = True

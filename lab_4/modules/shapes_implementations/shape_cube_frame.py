@@ -5,7 +5,7 @@ from .shape_rect import ShapeRect
 class ShapeCubeFrame(ShapeLine, ShapeRect):
     _DEFAULT_COLOR = "black"
 
-    def show(self) -> None:
+    def show(self, is_rubber_band: bool = False) -> None:
         x1, y1, x2, y2 = self._x1, self._y1, self._x2, self._y2
         central_point = ((self._x1 + self._x2) // 2, (self._y1 + self._y2) // 2)
 
@@ -74,12 +74,12 @@ class ShapeCubeFrame(ShapeLine, ShapeRect):
                 int(right),
                 int(bottom),
             )
-            ShapeRect.show(self)
+            ShapeRect.show(self, is_rubber_band)
             canvas_ids.append(self._internal_canvas_id)
 
         for conn_rib in connectivity_ribs:
             self._x1, self._y1, self._x2, self._y2 = conn_rib
-            ShapeLine.show(self)
+            ShapeLine.show(self, is_rubber_band)
             canvas_ids.append(self._internal_canvas_id)
 
         self._x1, self._y1, self._x2, self._y2 = x1, y1, x2, y2

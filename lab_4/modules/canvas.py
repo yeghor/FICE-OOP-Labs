@@ -51,7 +51,7 @@ class MyEditor:
             self._x_start, end_x, self._y_start, end_y
         )
         existing_ids = set(self._canvas.find_all())
-        self._curr_shape.show()
+        self._curr_shape.show(is_rubber_band=True)
         self._rubber_shape_canvas_internal_ids = [
             item_id
             for item_id in self._canvas.find_all()

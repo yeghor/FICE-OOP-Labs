@@ -45,7 +45,7 @@ class ShapeAbstract(ABC):
         raise ValueError("Couldn't dispose not rendered shape!")
 
     @abstractmethod
-    def show(self) -> None:
+    def show(self, is_rubber_band: bool = False) -> None:
         """Must handle internal `_is_rendered` and `_internal_canvas_id` attributes change"""
         ...
 
