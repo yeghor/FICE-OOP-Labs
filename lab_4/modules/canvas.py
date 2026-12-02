@@ -21,7 +21,7 @@ class MyEditor:
         self._shapes_stack: List[ShapeAbstract] = []
 
         # rubber path
-        self._rubber_path_canvas_internal_id: int | None = None
+        self._rubber_shape_canvas_internal_ids: list[int] = []
 
         # coords
         self._x_start: int | None = None
@@ -41,34 +41,27 @@ class MyEditor:
     def render(self) -> None:
         self._canvas.pack(fill=tk.BOTH, expand=True)
 
-    def _create_rubber_path(self, x_start: int, y_start: int) -> None:
-        self._x_start = x_start
-        self._y_start = y_start
-        self._rubber_path_canvas_internal_id = self._canvas.create_rectangle(
-            self._x_start,
-            self._y_start,
-            self._x_start,
-            self._y_start,
-            dash=1
-        )
-
     def _update_rubber_path(self, end_x: int, end_y: int) -> None:
-        self._canvas.coords(
-            self._rubber_path_canvas_internal_id,
-            self._x_start,
-            self._y_start,
-            end_x,
-            end_y,
-        )
-
-    def _remove_rubber_path(self) -> None:
-        """handles clear of `_rubber_path_canvas_internal_id`"""
-
-        if self._rubber_path_canvas_internal_id is None:
+        if self._curr_shape is None:
             return
 
-        self._canvas.delete(self._rubber_path_canvas_internal_id)
-        self._rubber_path_canvas_internal_id = None
+        self._remove_rubber_path()
+        self._reinstantiate_shape()
+        self._curr_shape.update_position(
+            self._x_start, end_x, self._y_start, end_y
+        )
+        existing_ids = set(self._canvas.find_all())
+        self._curr_shape.show()
+        self._rubber_shape_canvas_internal_ids = [
+            item_id
+            for item_id in self._canvas.find_all()
+            if item_id not in existing_ids
+        ]
+
+    def _remove_rubber_path(self) -> None:
+        for item_id in self._rubber_shape_canvas_internal_ids:
+            self._canvas.delete(item_id)
+        self._rubber_shape_canvas_internal_ids.clear()
 
     def _switch_shape_cb(self, key: ShapesKeys | None) -> None:
         if key is None:
@@ -92,36 +85,31 @@ class MyEditor:
         self._x_start = event.x
         self._y_start = event.y
 
-        if self._curr_shape:
-            self._curr_shape.update_position(
-                self._x_start, event.x, self._y_start, event.y
-            )
-
         self._is_drawing = True
-        self._create_rubber_path(self._x_start, self._y_start)
+        self._update_rubber_path(event.x, event.y)
 
     def _mouse_drawing_cb(self, event: tk.Event) -> None:
         if self._is_drawing:
-            if self._curr_shape:
-                self._curr_shape.update_position(
-                    self._x_start, event.x, self._y_start, event.y
-                )
             self._update_rubber_path(event.x, event.y)
 
     def _mouse_stop_drawing_cb(self, event: tk.Event) -> None:
-        self._x_start = None
-        self._y_start = None
-
         self._is_drawing = False
 
         self._remove_rubber_path()
 
         if self._curr_shape:
             if len(self._shapes_stack) < self._MAX_SHAPES:
+                self._reinstantiate_shape()
+                self._curr_shape.update_position(
+                    self._x_start, event.x, self._y_start, event.y
+                )
                 self._curr_shape.show()
                 self._shapes_stack.append(self._curr_shape)
 
             self._reinstantiate_shape()
+
+        self._x_start = None
+        self._y_start = None
 
     def undo(self) -> None:
         if len(self._shapes_stack) > 0:

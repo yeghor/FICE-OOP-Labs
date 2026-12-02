@@ -1,6 +1,5 @@
 from .shape_line import ShapeLine
 from .shape_rect import ShapeRect
-import numpy as np
 
 
 class ShapeCubeFrame(ShapeLine, ShapeRect):
@@ -17,14 +16,12 @@ class ShapeCubeFrame(ShapeLine, ShapeRect):
 
         spatial_rib_halflength = border_distance_for_central_point * 0.9
 
-        central_spatial_rectangle = np.array(
-            [
-                central_point[0] - spatial_rib_halflength,
-                central_point[1] + spatial_rib_halflength,
-                central_point[0] + spatial_rib_halflength,
-                central_point[1] - spatial_rib_halflength,
-            ]
-        )
+        central_spatial_rectangle = [
+            central_point[0] - spatial_rib_halflength,
+            central_point[1] + spatial_rib_halflength,
+            central_point[0] + spatial_rib_halflength,
+            central_point[1] - spatial_rib_halflength,
+        ]
 
         octant_rib_length = spatial_rib_halflength // 4
 
@@ -71,15 +68,12 @@ class ShapeCubeFrame(ShapeLine, ShapeRect):
             back_spatial_rectangle,
         ):
             left, top, right, bottom = spatial_rectangle
-            center_x = (left + right) / 2
-            center_y = (top + bottom) / 2
-            rx = abs(right - left) / 2
-            ry = abs(bottom - top) / 2
-
-            self._x1 = int(center_x)
-            self._y1 = int(center_y)
-            self._x2 = int(center_x + rx)
-            self._y2 = int(center_y + ry)
+            self._x1, self._y1, self._x2, self._y2 = (
+                int(left),
+                int(top),
+                int(right),
+                int(bottom),
+            )
             ShapeRect.show(self)
             canvas_ids.append(self._internal_canvas_id)
 
